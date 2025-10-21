@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoArte Textil | Cuidar Creando</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* PALETA DE COLORES
+        -- Beige Claro: #FAF6F0 (Fondo principal)
+        -- Marrón Suave: #A3886D (Primario - Destacados)
+        -- Verde Suave/Tierra: #7B8D69 (Secundario - Acentos)
+        -- Gris/Marrón Oscuro: #3A322A (Texto Principal)
+        */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            background-color: #FAF6F0; /* Fondo Beige Claro */
+            color: #3A322A; /* Texto Principal */
+            scroll-behavior: smooth;
+        }
+
+        /* --- CABECERA Y NAVEGACIÓN --- */
+        header {
+            background-color: #FAF6F0;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-container {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #A3886D; /* Marrón Suave */
+            display: flex;
+            align-items: center;
+            gap: 8px; /* Espacio entre el logo y el texto */
+        }
+
+        /* ESTILO PARA EL LOGO (Nuevo) */
+        .logo-container img {
+            height: 35px; /* Ajusta el tamaño del logo */
+            width: auto;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #3A322A;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #7B8D69; /* Verde Suave */
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        .content-section {
+            padding: 80px 5%;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #A3886D;
+        }
+
+        /* --- SECCIÓN INICIO (HERO) --- */
+        .hero {
+            background-color: #FAF6F0;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+            border-bottom: 5px solid #7B8D69;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #3A322A;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #A3886D;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background-color: #7B8D69; /* Verde Suave */
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #A3886D; /* Marrón Suave */
+        }
+
+        /* --- SECCIÓN NOSOTROS (Misión y Valores) --- */
+        .about .summary {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .about p {
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        /* Estilos de Misión y Valores */
+        .mission-values {
+            background-color: transparent; 
+            padding: 40px 0 0 0;
+            max-width: 100%;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .mission-box {
+            background-color: #A3886D;
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: left;
+            grid-column: span 1;
+        }
+
+        .mission-box h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-top: 0;
+        }
+
+        .value-card {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #7B8D69;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .value-card h4 {
+            color: #7B8D69;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+
+        /* --- SECCIÓN PRODUCTOS --- */
+        .catalog {
+            background-color: #fff;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+
+        .product-card {
+            border: 1px solid #EAE3D9;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-card h3 {
+            color: #7B8D69;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .product-card ul {
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.9rem;
+        }
+
+        .product-card ul li {
+            margin-bottom: 5px;
+            color: #3A322A;
+        }
+
+        /* Estilo del contenedor de imagen para asegurar el tamaño y el recorte */
+        .image-placeholder {
+            background-color: #EAE3D9;
+            height: 180px;
+            margin: 15px 0;
+            border-radius: 8px;
+            overflow: hidden; 
+        }
+
+        /* ESTILO CLAVE PARA QUE LA IMAGEN SE AJUSTE BIEN DENTRO DEL RECUADRO */
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            border-radius: 8px;
+            display: block;
+        }
+        
+        /* Estilos para la imagen del equipo */
+        .team-image-container {
+            width: 100%;
+            max-width: 800px; 
+            margin: 40px auto; 
+            border-radius: 10px;
+            overflow: hidden; 
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .team-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- SECCIÓN EQUIPO ACTUALIZADO --- */
+
+        .team-section {
+            background-color: #fff; 
+        }
+
+        .team-section .summary {
+            font-style: italic;
+            margin-bottom: 50px;
+            color: #7B8D69; 
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+
+        .member-card {
+            background-color: #FAF6F0; /* Beige Claro - Tono neutro suave */
+            border: 1px solid #EAE3D9;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .member-card h3 {
+            color: #A3886D; /* Marrón Suave para el nombre */
+            margin-bottom: 5px;
+            font-size: 1.4rem;
+        }
+
+        .member-card .role {
+            font-weight: 700;
+            color: #3A322A; /* Marrón Oscuro para el rol */
+            margin-bottom: 15px;
+            display: block;
+            border-bottom: 2px solid #7B8D69; /* Línea de color tierra */
+            padding-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .member-card p {
+            font-size: 0.9rem;
+            color: #3A322A;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        /* --- PIE DE PÁGINA (CONTACTO) --- */
+        footer {
+            background-color: #3A322A;
+            color: white;
+            padding: 40px 5%;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        footer h3 {
+            color: #FAF6F0;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .contact-info, .social-media {
+            flex-basis: 45%;
+            min-width: 300px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: #7B8D69;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #FAF6F0;
+        }
+
+        .social-link {
+            display: block;
+            font-weight: 600;
+            margin: 10px 0 20px 0;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Media Query para móvil */
+        @media (max-width: 768px) {
+            .hero {
+                height: 50vh;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            header {
+                flex-direction: column;
+            }
+            nav {
+                margin-top: 10px;
+            }
+            nav a {
+                margin: 5px 10px;
+                display: inline-block;
+            }
+            .values-grid {
+                grid-template-columns: 1fr; 
+            }
+            .product-grid {
+                grid-template-columns: 1fr; 
+            }
+            footer {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .contact-info, .social-media {
+                flex-basis: 100%;
+                min-width: unset;
+            }
+            .member-card p {
+                text-align: left;
+            }
+        }
+    </style>
+    </head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="images/logo.jpg" alt="Logo EcoArte">
+            ECOARTE TEXTIL
+        </div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#productos">Productos</a>
+            <a href="#equipo">Equipo</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>CUIDAR CREANDO</h1>
+        <p>Emprendimiento ecológico, artesanal y sustentable que transforma residuos en objetos útiles y con diseño.</p>
+        <a href="#productos" class="cta-button">Ver Catálogo</a>
+    </section>
+
+    <section id="nosotros" class="content-section about">
+        <h2>¿Quiénes Somos?</h2>
+        <p class="summary">EcoArte surge como respuesta a la necesidad de **reducir el impacto ambiental** del consumo cotidiano, revalorizando residuos y promoviendo el uso responsable de los recursos.</p>
+        <p>Elaboramos productos útiles y decorativos a partir de **materiales reciclados** como plástico reutilizado y telas, con detalles personalizados mediante corte láser. Nuestro equipo trabaja con el compromiso de generar un impacto positivo en el entorno y las personas.</p>
+        
+        <div class="mission-values">
+            <div class="mission-box">
+                <h3>Misión</h3>
+                <p>Diseñar y elaborar productos artesanales sustentables, reutilizando materiales reciclados para transformar residuos en objetos útiles, creativos y con valor estético.</p>
+            </div>
+            <div class="value-card">
+                <h4>Sustentabilidad</h4>
+                <p>Reutilizamos materiales y cuidamos el ambiente en cada etapa del proceso.</p>
+            </div>
+            <div class="value-card">
+                <h4>Responsabilidad Social</h4>
+                <p>Colaboramos con la confección de mantas con telas recicladas para donación, además de usar packaging con semillas.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="productos" class="content-section catalog">
+        <h2>Nuestros Productos Artesanales</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <h3>Neceser / Cartuchera</h3>
+                <p>Producto multiuso confeccionado a partir de ropa en desuso. Transforma textiles olvidados en una pieza útil, estética y comprometida.</p>
+                <div class="image-placeholder">
+                    <img src="images/neceser.jpg" alt="Foto del Neceser">
+                </div>
+                <ul>
+                    <li>Materiales reciclados y textiles reutilizados.</li>
+                    <li>Diseño funcional, simple y minimalista.</li>
+                    </div>
+                <ul>
+                    <li>Materiales reciclados y textiles reutilizados.</li>
+                    <li>Diseño funcional, simple y minimalista.</li>
+                </ul>
+            </div>
+            
+            <div class="product-card">
+                <h3>Tote Bag</h3>
+                <p>Bolsa reutilizable con diseño responsable. Confección cuidadosa y resistente, ideal para llevar tus compras o pertenencias diarias.</p>
+                <div class="image-placeholder">
+                    <img src="images/totebag.jpg" alt="Foto de la Tote Bag">
+                </div>
+                <ul>
+                    <li>Fomenta la economía circular, reemplazando bolsas plásticas.</li>
+                    <li>Amplia y resistente, con diseño ergonómico.</li>
+                </ul>
+            </div>
+            
+            <div class="product-card">
+                <h3>Estuches Organizadores</h3>
+                <p>Accesorio multiuso para organizar maquillaje, cables o artículos de viaje. Combina diseño y conciencia ambiental de forma práctica.</p>
+                <div class="image-placeholder">
+                    <img src="images/estuche.jpg" alt="Foto de Estuche Organizador">
+                </div>
+                <ul>
+                    <li>Hecho con plástico transparente reutilizado y retazos textiles.</li>
+                    <li>Permite ver el contenido sin abrir, facilitando la organización.</li>
+                </ul>
+            </div>
+
+            <div class="product-card">
+                <h3>Yerbero y Azucarero de Tela</h3>
+                <p>Elaborados en tela, son una opción sustentable y decorativa para llevar o guardar tus insumos de mate/cocina. Cierre seguro y fácil limpieza.</p>
+                <div class="image-placeholder">
+                    <img src="images/yerbero.jpg" alt="Foto de Yerbero y Azucarero">
+                </div>
+                <ul>
+                    <li>Alternativa Zero Waste, reduce el uso de envases.</li>
+                    <li>Confección artesanal y detalles de corte láser.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+    
+    <section id="equipo" class="content-section team-section">
+        <h2>Conoce a Nuestro Equipo</h2>
+        <p class="summary">Un equipo multidisciplinario comprometido con la sustentabilidad, el trabajo artesanal y el impacto social.</p>
+        
+        <div class="team-image-container">
+            <img src="images/equipo.jpg" alt="Equipo de EcoArte Textil">
+        </div>
+
+        <div class="team-grid">
+            <div class="member-card">
+                <h3>Daniela Posadas</h3>
+                <p class="role">Dirección General</p>
+                <p>Lidera y coordina al equipo, define los objetivos estratégicos y supervisa todas las áreas, incluyendo el control de calidad en producción.</p>
+            </div>
+            <div class="member-card">
+                <h3>Evelyn Herrera</h3>
+                <p class="role">Apoyo General y Producción</p>
+                <p>Asiste a la Dirección General en tareas básicas y participa activamente en la producción artesanal, colaborando en el corte y confección de los productos.</p>
+            </div>
+            <div class="member-card">
+                <h3>Paula Medina</h3>
+                <p class="role">Proveedores y Finanzas</p>
+                <p>Encargada de la gestión administrativa y financiera, incluyendo presupuestos, balances, control de costos y la negociación con proveedores.</p>
+            </div>
+            <div class="member-card">
+                <h3>Lisette Castro</p>
+                <p class="role">Ventas y Producción</p>
+                <p>Responsable de las tareas de producción (corte y confección) y apoyo en ventas, garantizando la calidad y precisión de los productos.</p>
+            </div>
+            <div class="member-card">
+                <h3>Carolina Campos</h3>
+                <p class="role">Marketing y Recursos Humanos</p>
+                <p>Define la estética de la marca, crea el contenido para redes sociales, gestiona la difusión, y se encarga de la selección y seguimiento del equipo humano.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="contact-info">
+            <h3>Contáctanos</h3>
+            <p><strong>Dirección General:</strong> Daniela Posadas</p>
+            <p><strong>Teléfono:</strong> <a href="tel:+543815718461">3815718461</a> (Daniela Posadas)</p>
+            <p><strong>Email:</strong> <a href="mailto:danielaluciaposadas.dlp@gmail.com">danielaluciaposadas.dlp@gmail.com</a></p>
+        </div>
+        <div class="social-media">
+            <h3>Síguenos</h3>
+            <p>Encuéntranos en Instagram para ver nuestro catálogo y contenido ecológico.</p>
+            <a href="https://instagram.com/ecoarte_" target="_blank" class="social-link">Instagram: @ecoarte_</a>
+            <p class="copyright">© 2025 EcoArte Textil. Cuidar Creando.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+	
